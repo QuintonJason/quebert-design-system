@@ -1,0 +1,116 @@
+:root {
+  --qds-color-brand: #41b649;
+  --qds-color-brand-hover: #329139;
+  --qds-color-brand-strong: #24752b;
+  --qds-color-brand-tint: #e7f6ea;
+  --qds-color-ink: #17201b;
+  --qds-color-text: #334139;
+  --qds-color-muted: #647168;
+  --qds-color-surface: #ffffff;
+  --qds-color-surface-soft: #f4faf5;
+  --qds-color-surface-raised: #ffffff;
+  --qds-color-border: #d9e5dc;
+  --qds-color-accent: #2364aa;
+  --qds-color-highlight: #d69f28;
+  --qds-color-danger: #9c4636;
+  --qds-color-danger-soft: rgb(156 70 54 / 0.12);
+  --qds-color-success: #30b24a;
+  --qds-color-success-soft: rgb(48 178 74 / 0.14);
+  --qds-color-code-surface: #101914;
+  --qds-color-code-text: #f4fff6;
+  --qds-color-header-surface: rgb(255 255 255 / 0.92);
+  --qds-color-focus-ring: rgb(65 182 73 / 0.24);
+  --qds-color-inverse-text: #ffffff;
+  --qds-color-footer-surface: #17201b;
+  --qds-color-footer-text: rgb(255 255 255 / 0.82);
+
+  --qds-hsl-background: 130 25% 98%;
+  --qds-hsl-foreground: 144 16% 11%;
+  --qds-hsl-card: 0 0% 100%;
+  --qds-hsl-card-foreground: 144 16% 11%;
+  --qds-hsl-popover: 0 0% 100%;
+  --qds-hsl-popover-foreground: 144 16% 11%;
+  --qds-hsl-primary: 124 47% 48%;
+  --qds-hsl-primary-foreground: 0 0% 100%;
+  --qds-hsl-secondary: 130 20% 95%;
+  --qds-hsl-secondary-foreground: 144 16% 16%;
+  --qds-hsl-muted: 130 20% 95%;
+  --qds-hsl-muted-foreground: 138 6% 42%;
+  --qds-hsl-accent: 130 50% 94%;
+  --qds-hsl-accent-foreground: 124 49% 39%;
+  --qds-hsl-destructive: 9 48% 41%;
+  --qds-hsl-destructive-foreground: 0 0% 100%;
+  --qds-hsl-border: 136 20% 87%;
+  --qds-hsl-input: 136 20% 87%;
+  --qds-hsl-ring: 124 47% 48%;
+
+  --qds-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --qds-font-display: Montserrat, "Avenir Next", ui-sans-serif, system-ui, sans-serif;
+  --qds-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --qds-space-1: 0.25rem;
+  --qds-space-2: 0.5rem;
+  --qds-space-3: 0.75rem;
+  --qds-space-4: 1rem;
+  --qds-space-6: 1.5rem;
+  --qds-space-8: 2rem;
+  --qds-space-12: 3rem;
+  --qds-space-16: 4rem;
+
+  --qds-radius-sm: 0.25rem;
+  --qds-radius-md: 0.5rem;
+  --qds-radius-lg: 0.625rem;
+  --qds-radius-pill: 9999px;
+  --qds-shadow-subtle: 0 18px 44px rgb(23 32 27 / 0.08);
+}
+
+:root[data-theme="dark"],
+:root.dark,
+.dark {
+  --qds-color-brand: #45c957;
+  --qds-color-brand-hover: #7ee08a;
+  --qds-color-brand-strong: #2fad40;
+  --qds-color-brand-tint: rgb(69 201 87 / 0.14);
+  --qds-color-ink: #f4fbf5;
+  --qds-color-text: #d9e5dc;
+  --qds-color-muted: #a5b5aa;
+  --qds-color-surface: #08140d;
+  --qds-color-surface-soft: #0d1f14;
+  --qds-color-surface-raised: #12271a;
+  --qds-color-border: #294333;
+  --qds-color-accent: #8ab8ff;
+  --qds-color-highlight: #f3cc5b;
+  --qds-color-danger: #ffad9f;
+  --qds-color-danger-soft: rgb(255 173 159 / 0.14);
+  --qds-color-success: #45c957;
+  --qds-color-success-soft: rgb(69 201 87 / 0.14);
+  --qds-color-code-surface: #030805;
+  --qds-color-code-text: #edfff0;
+  --qds-color-header-surface: rgb(8 20 13 / 0.9);
+  --qds-color-focus-ring: rgb(69 201 87 / 0.36);
+  --qds-color-inverse-text: #08140d;
+  --qds-color-footer-surface: #030805;
+  --qds-color-footer-text: #d9e5dc;
+
+  --qds-hsl-background: 140 60% 5%;
+  --qds-hsl-foreground: 135 33% 97%;
+  --qds-hsl-card: 142 40% 9%;
+  --qds-hsl-card-foreground: 135 33% 97%;
+  --qds-hsl-popover: 142 40% 9%;
+  --qds-hsl-popover-foreground: 135 33% 97%;
+  --qds-hsl-primary: 128 53% 53%;
+  --qds-hsl-primary-foreground: 140 60% 5%;
+  --qds-hsl-secondary: 145 30% 15%;
+  --qds-hsl-secondary-foreground: 135 33% 90%;
+  --qds-hsl-muted: 145 30% 15%;
+  --qds-hsl-muted-foreground: 140 15% 69%;
+  --qds-hsl-accent: 128 53% 14%;
+  --qds-hsl-accent-foreground: 128 61% 69%;
+  --qds-hsl-destructive: 9 100% 81%;
+  --qds-hsl-destructive-foreground: 140 60% 5%;
+  --qds-hsl-border: 140 23% 23%;
+  --qds-hsl-input: 140 23% 23%;
+  --qds-hsl-ring: 128 53% 53%;
+
+  --qds-shadow-subtle: 0 18px 44px rgb(0 0 0 / 0.34);
+}
