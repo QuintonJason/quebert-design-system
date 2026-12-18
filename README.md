@@ -67,10 +67,25 @@ Then use the variables:
 }
 ```
 
+## Test
+
+```sh
+npm test
+```
+
+The tests use Node's built-in test runner (Node 20 or later), with no dependencies. They check that:
+
+- the light theme defines all 59 tokens, each with the `--qds-` prefix and none declared twice;
+- every color token has a dark value, and dark mode only overrides tokens that exist in light;
+- text and surface pairs meet WCAG AA 4.5:1 contrast in both light and dark.
+
+GitHub Actions runs them on every push to `main` and on every pull request.
+
+The contrast check has already caught one failure: light `--qds-hsl-accent-foreground` on `--qds-hsl-accent` was 3.48:1. Version 0.1.1 darkens it to 4.64:1.
+
 ## What's next
 
 - A token reference page with color swatches and contrast ratios.
-- A check in CI that the light and dark text and surface pairs meet WCAG AA contrast.
 
 ## License
 

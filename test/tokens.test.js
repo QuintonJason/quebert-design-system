@@ -1,0 +1,118 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const css = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
+
+// Split tokens.css into its light (:root) and dark theme blocks.
+function block(selectorStart) {
+  const start = css.indexOf(selectorStart);
+  assert.notEqual(start, -1, `missing block: ${selectorStart}`);
+  const open = css.indexOf("{", start);
+  const close = css.indexOf("}", open);
+  return css.slice(open + 1, close);
+}
+
+function declarations(body) {
+  const out = [];
+  for (const m of body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) out.push([m[1], m[2].trim()]);
+  return out;
+}
+
+const light = declarations(block(":root {"));
+const dark = declarations(block(':root[data-theme="dark"]'));
+const lightMap = new Map(light);
+const darkMap = new Map(dark);
+
+test("light theme defines 59 tokens", () => {
+  assert.equal(light.length, 59);
+});
+
+test("every token uses the --qds- prefix", () => {
+  for (const [name] of [...light, ...dark]) assert.match(name, /^--qds-/, name);
+});
+
+test("no token is declared twice in the same theme", () => {
+  for (const decls of [light, dark]) {
+    const names = decls.map(([n]) => n);
+    assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), []);
+  }
+});
+
+test("dark theme only overrides tokens that exist in light", () => {
+  for (const [name] of dark) assert.ok(lightMap.has(name), `${name} has no light value`);
+});
+
+test("every color token has a dark value", () => {
+  const themed = light.map(([n]) => n).filter((n) => /^--qds-(color|hsl)-/.test(n));
+  for (const name of themed) assert.ok(darkMap.has(name), `${name} has no dark value`);
+});
+
+test("dark selectors cover data-theme and the .dark class", () => {
+  assert.ok(css.includes(':root[data-theme="dark"]'));
+  assert.ok(css.includes(":root.dark"));
+  assert.match(css, /^\.dark\s*\{/m);
+});
+
+// WCAG 2.x contrast for text on its surface.
+function hexToRgb(hex) {
+  const h = hex.replace("#", "");
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+}
+
+function hslToRgb(value) {
+  const [h, s, l] = value.split(/\s+/).map(parseFloat);
+  const sat = s / 100;
+  const lig = l / 100;
+  const k = (n) => (n + h / 30) % 12;
+  const a = sat * Math.min(lig, 1 - lig);
+  const f = (n) => lig - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return [f(0), f(8), f(4)].map((v) => Math.round(v * 255));
+}
+
+function luminance([r, g, b]) {
+  const lin = (c) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+function contrast(a, b) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+const hexPairs = [
+  ["--qds-color-ink", "--qds-color-surface"],
+  ["--qds-color-text", "--qds-color-surface"],
+  ["--qds-color-muted", "--qds-color-surface"],
+  ["--qds-color-text", "--qds-color-surface-soft"],
+  ["--qds-color-code-text", "--qds-color-code-surface"],
+  ["--qds-color-footer-text", "--qds-color-footer-surface"],
+];
+
+const hslPairs = [
+  ["--qds-hsl-foreground", "--qds-hsl-background"],
+  ["--qds-hsl-card-foreground", "--qds-hsl-card"],
+  ["--qds-hsl-popover-foreground", "--qds-hsl-popover"],
+  ["--qds-hsl-muted-foreground", "--qds-hsl-muted"],
+  ["--qds-hsl-secondary-foreground", "--qds-hsl-secondary"],
+  ["--qds-hsl-accent-foreground", "--qds-hsl-accent"],
+];
+
+for (const [theme, map] of [["light", lightMap], ["dark", new Map([...lightMap, ...darkMap])]]) {
+  test(`${theme}: text pairs meet WCAG AA 4.5:1`, () => {
+    for (const [fg, bg] of hexPairs) {
+      const f = map.get(fg);
+      const b = map.get(bg);
+      if (!f.startsWith("#") || !b.startsWith("#")) continue; // translucent values need a backdrop
+      const ratio = contrast(hexToRgb(f), hexToRgb(b));
+      assert.ok(ratio >= 4.5, `${fg} on ${bg}: ${ratio.toFixed(2)}:1`);
+    }
+    for (const [fg, bg] of hslPairs) {
+      const ratio = contrast(hslToRgb(map.get(fg)), hslToRgb(map.get(bg)));
+      assert.ok(ratio >= 4.5, `${fg} on ${bg}: ${ratio.toFixed(2)}:1`);
+    }
+  });
+}
