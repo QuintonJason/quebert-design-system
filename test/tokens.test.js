@@ -88,6 +88,8 @@ const hexPairs = [
   ["--qds-color-text", "--qds-color-surface"],
   ["--qds-color-muted", "--qds-color-surface"],
   ["--qds-color-text", "--qds-color-surface-soft"],
+  ["--qds-color-muted", "--qds-color-surface-soft"],
+  ["--qds-color-inverse-text", "--qds-color-brand-strong"],
   ["--qds-color-code-text", "--qds-color-code-surface"],
   ["--qds-color-footer-text", "--qds-color-footer-surface"],
 ];
@@ -99,6 +101,8 @@ const hslPairs = [
   ["--qds-hsl-muted-foreground", "--qds-hsl-muted"],
   ["--qds-hsl-secondary-foreground", "--qds-hsl-secondary"],
   ["--qds-hsl-accent-foreground", "--qds-hsl-accent"],
+  ["--qds-hsl-primary-foreground", "--qds-hsl-primary"],
+  ["--qds-hsl-destructive-foreground", "--qds-hsl-destructive"],
 ];
 
 for (const [theme, map] of [["light", lightMap], ["dark", new Map([...lightMap, ...darkMap])]]) {
