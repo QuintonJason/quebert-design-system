@@ -2,7 +2,7 @@
 
 A token-only CSS design system: one shared visual foundation for [quintonjason.com](https://quintonjason.com), [learn.quintonjason.com](https://learn.quintonjason.com) and Transcript Grading.
 
-**npm:** [`quebert-design-system`](https://www.npmjs.com/package/quebert-design-system) (v0.1.0)
+**npm:** [`quebert-design-system`](https://www.npmjs.com/package/quebert-design-system) (v0.1.2)
 
 ## The problem
 
@@ -81,7 +81,10 @@ The tests use Node's built-in test runner (Node 20 or later), with no dependenci
 
 GitHub Actions runs them on every push to `main` and on every pull request.
 
-The contrast check has already caught one failure: light `--qds-hsl-accent-foreground` on `--qds-hsl-accent` was 3.48:1. Version 0.1.1 darkens it to 4.64:1.
+The contrast checks have caught two failures so far:
+
+- Light `--qds-hsl-accent-foreground` on `--qds-hsl-accent` was 3.48:1. Version 0.1.1 darkens it to 4.64:1.
+- Light `--qds-hsl-primary-foreground` on `--qds-hsl-primary` was 2.68:1. Version 0.1.2 darkens the green to reach 5.74:1.
 
 ## What's next
 
