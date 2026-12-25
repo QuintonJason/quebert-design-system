@@ -48,10 +48,21 @@
   --qds-font-display: Montserrat, "Avenir Next", ui-sans-serif, system-ui, sans-serif;
   --qds-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
 
+  --qds-font-size-xs: 0.75rem;
+  --qds-font-size-sm: 0.875rem;
+  --qds-font-size-base: 1rem;
+  --qds-font-size-lg: 1.125rem;
+  --qds-font-size-xl: 1.25rem;
+  --qds-font-size-2xl: 1.5rem;
+  --qds-font-size-3xl: 1.875rem;
+  --qds-font-size-4xl: 2.25rem;
+  --qds-font-size-5xl: 3rem;
+
   --qds-space-1: 0.25rem;
   --qds-space-2: 0.5rem;
   --qds-space-3: 0.75rem;
   --qds-space-4: 1rem;
+  --qds-space-5: 1.25rem;
   --qds-space-6: 1.5rem;
   --qds-space-8: 2rem;
   --qds-space-12: 3rem;
