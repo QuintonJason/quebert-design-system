@@ -14,15 +14,16 @@ Shared tokens keep the sites recognizably one family and make a change once. Sha
 
 ## How it works
 
-One file, [`tokens.css`](tokens.css), defines 59 `--qds-*` custom properties:
+One file, [`tokens.css`](tokens.css), defines 69 `--qds-*` custom properties:
 
 | Group | Tokens | What they cover |
 |---|---|---|
 | Color | 24 | Semantic roles: `text`, `muted`, `surface`, `surface-raised`, `brand`, `accent`, `border`, `focus-ring`, `success`, `danger`, code, header and footer colors |
 | HSL channels | 19 | Bare HSL channels named to match shadcn/ui-style Tailwind themes (`background`, `foreground`, `primary`, `card`, `ring`…), so Tailwind apps can use them with opacity |
-| Space | 8 | `space-1` to `space-16` |
+| Space | 9 | `space-1` to `space-16` |
 | Radius | 4 | `sm`, `md`, `lg`, `pill` |
 | Font | 3 | `sans`, `display`, `mono` families |
+| Font size | 9 | `font-size-xs` (12px) to `font-size-5xl` (48px), the same sizes as Tailwind's `text-xs` to `text-5xl` |
 | Shadow | 1 | `shadow-subtle` |
 
 **Decisions**
@@ -60,6 +61,7 @@ Then use the variables:
   border-radius: var(--qds-radius-md);
   box-shadow: var(--qds-shadow-subtle);
   font-family: var(--qds-font-sans);
+  font-size: var(--qds-font-size-base);
 }
 
 .card:focus-visible {
@@ -75,8 +77,9 @@ npm test
 
 The tests use Node's built-in test runner (Node 20 or later), with no dependencies. They check that:
 
-- the light theme defines all 59 tokens, each with the `--qds-` prefix and none declared twice;
+- the light theme defines all 69 tokens, each with the `--qds-` prefix and none declared twice;
 - every color token has a dark value, and dark mode only overrides tokens that exist in light;
+- the space and font-size scales use `rem` and each step is larger than the last;
 - text and surface pairs meet WCAG AA 4.5:1 contrast in both light and dark.
 
 GitHub Actions runs them on every push to `main` and on every pull request.

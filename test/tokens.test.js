@@ -24,8 +24,8 @@ const dark = declarations(block(':root[data-theme="dark"]'));
 const lightMap = new Map(light);
 const darkMap = new Map(dark);
 
-test("light theme defines 59 tokens", () => {
-  assert.equal(light.length, 59);
+test("light theme defines 69 tokens", () => {
+  assert.equal(light.length, 69);
 });
 
 test("every token uses the --qds- prefix", () => {
@@ -52,6 +52,26 @@ test("dark selectors cover data-theme and the .dark class", () => {
   assert.ok(css.includes(':root[data-theme="dark"]'));
   assert.ok(css.includes(":root.dark"));
   assert.match(css, /^\.dark\s*\{/m);
+});
+
+test("space and font-size scales are in rem and ascend", () => {
+  for (const [prefix, count] of [["--qds-space-", 9], ["--qds-font-size-", 9]]) {
+    const steps = light.filter(([n]) => n.startsWith(prefix));
+    assert.equal(steps.length, count, `${prefix}* count`);
+    let previous = 0;
+    for (const [name, value] of steps) {
+      assert.match(value, /^\d*\.?\d+rem$/, name);
+      assert.ok(parseFloat(value) > previous, `${name} is not larger than the step before it`);
+      previous = parseFloat(value);
+    }
+  }
+});
+
+test("space-N is N quarter-rems", () => {
+  for (const [name, value] of light) {
+    const step = name.match(/^--qds-space-(\d+)$/);
+    if (step) assert.equal(parseFloat(value), Number(step[1]) / 4, name);
+  }
 });
 
 // WCAG 2.x contrast for text on its surface.

@@ -19,11 +19,12 @@ The whole package is one file, `tokens.css`: a set of `--qds-*` custom propertie
 
 **Two color layers, one palette.** `--qds-color-*` holds ready-to-use values for plain CSS. `--qds-hsl-*` holds bare HSL channels (`124 47% 48%`, no `hsl()`) named for shadcn/ui-style Tailwind themes. They are separate hand-written values, and nothing checks that they agree, so a palette change usually means editing both layers in both themes. The names don't map one to one: `color-accent` is blue, while `hsl-accent` is a pale green surface.
 
-**Themes.** Light values are in `:root`. Dark values are in one block for `:root[data-theme="dark"]`, `:root.dark` and `.dark`; keep all three selectors, since the sites switch themes differently. Every color and HSL token needs a dark value. Space, radius and font tokens are light-only.
+**Themes.** Light values are in `:root`. Dark values are in one block for `:root[data-theme="dark"]`, `:root.dark` and `.dark`; keep all three selectors, since the sites switch themes differently. Every color and HSL token needs a dark value. Space, radius, font and font-size tokens are light-only.
 
 ## Changing tokens
 
-- Adding or removing a token also means updating the hard-coded count (59) in `test/tokens.test.js`, and the total and group table in `README.md`.
+- Adding or removing a token also means updating the hard-coded count (69) in `test/tokens.test.js`, and the total and group table in `README.md`. Space and font-size steps also have their own counts in the scale test, and must be declared smallest to largest.
+- `font-size-*` matches Tailwind's default `text-*` sizes, so the Tailwind site and the plain CSS sites agree. It sets sizes only, not line heights.
 - Renaming or removing a token breaks the sites that use it. They depend on `^0.1.0`, so they accept any `0.1.x` release but not `0.2.0`. Put breaking changes in a new minor version.
 - The tests parse `tokens.css` with regexes and read only the first `:root {` block and the first dark block, each up to its first `}`. Tokens declared anywhere else aren't tested.
 
