@@ -2,7 +2,7 @@
 
 A token-only CSS design system: one shared visual foundation for [quintonjason.com](https://quintonjason.com), [learn.quintonjason.com](https://learn.quintonjason.com) and Transcript Grading.
 
-**npm:** [`quebert-design-system`](https://www.npmjs.com/package/quebert-design-system) (v0.1.2)
+**npm:** [`quebert-design-system`](https://www.npmjs.com/package/quebert-design-system) (v0.1.3)
 
 ## The problem
 

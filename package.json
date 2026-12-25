@@ -1,6 +1,6 @@
 {
   "name": "quebert-design-system",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Shared design tokens for Quinton Jason's websites and products",
   "type": "module",
   "license": "MIT",
