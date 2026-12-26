@@ -65,7 +65,7 @@ Then use the variables:
 }
 
 .card:focus-visible {
-  outline: 2px solid var(--qds-color-focus-ring);
+  outline: 2px solid var(--qds-color-brand-strong);
 }
 ```
 
