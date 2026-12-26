@@ -9,7 +9,7 @@ npm test                                        # all tests
 node --test --test-name-pattern="WCAG"          # one test, matched by name
 ```
 
-There is no build, lint or install step: no dependencies, and `tokens.css` ships to npm as written. Tests need Node 20 or later; CI runs them on Node 22 for every PR and push to `main`.
+There is no build, lint or install step: no dependencies, and `tokens.css` ships to npm as written. Tests need Node 20 or later; CI runs them on Node 22 for every PR and push to `main`. When Claude finishes with code that differs from `main`, a hook (`.claude/hooks/test-on-stop.mjs`) runs the tests and sends Claude back if they fail.
 
 ## Architecture
 
