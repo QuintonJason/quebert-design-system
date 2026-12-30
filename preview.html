@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quebert token preview</title>
+<!-- For looking at token changes in a browser. Not part of the npm package. -->
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+  .theme { background: var(--qds-color-surface); color: var(--qds-color-text); font: var(--qds-font-size-base)/1.5 var(--qds-font-sans); padding: var(--qds-space-6); }
+  h1, h2 { color: var(--qds-color-ink); font-family: var(--qds-font-display); margin: 0 0 var(--qds-space-3); }
+  h1 { font-size: var(--qds-font-size-2xl); }
+  h2 { font-size: var(--qds-font-size-lg); }
+  p { margin: 0 0 var(--qds-space-2); }
+  .surface { border: 1px solid var(--qds-color-border); border-radius: var(--qds-radius-md); padding: var(--qds-space-4); margin-bottom: var(--qds-space-4); }
+  .soft { background: var(--qds-color-surface-soft); }
+  .raised { background: var(--qds-color-surface-raised); box-shadow: var(--qds-shadow-subtle); }
+  .tailwind { background: hsl(var(--qds-hsl-background)); color: hsl(var(--qds-hsl-foreground)); }
+  .muted { color: var(--qds-color-muted); }
+  .accent { color: var(--qds-color-accent); }
+  .success { color: var(--qds-color-success); }
+  .danger { color: var(--qds-color-danger); }
+  .note { border-radius: var(--qds-radius-sm); padding: var(--qds-space-2) var(--qds-space-3); }
+  .success.note { background: var(--qds-color-success-soft); }
+  .danger.note { background: var(--qds-color-danger-soft); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--qds-space-4); margin-top: var(--qds-space-4); }
+  button, input { font: inherit; border-radius: var(--qds-radius-md); padding: var(--qds-space-2) var(--qds-space-4); border: 1px solid var(--qds-color-border); }
+  input { width: 8rem; background: var(--qds-color-surface); color: var(--qds-color-text); }
+  .fill { background: var(--qds-color-brand-strong); color: var(--qds-color-inverse-text); border-color: transparent; }
+  .fill:hover { background: var(--qds-color-brand-hover); }
+  .plain { background: transparent; color: inherit; }
+  .tailwind .fill { background: hsl(var(--qds-hsl-primary)); color: hsl(var(--qds-hsl-primary-foreground)); }
+  /* .focused shows the ring without a keyboard; Tab shows the real thing. */
+  .focused, :focus-visible { outline: 2px solid var(--qds-color-focus-ring); outline-offset: 2px; }
+  .tailwind .focused, .tailwind :focus-visible { outline-color: hsl(var(--qds-hsl-ring)); }
+</style>
+</head>
+<body>
+<main class="theme" id="light"></main>
+<section class="theme dark" id="dark" aria-label="Dark theme"></section>
+
+<template id="surface">
+  <div class="surface">
+    <h2></h2>
+    <p>Body text. <span class="muted">Muted text.</span> <span class="accent">Accent text.</span></p>
+    <p><span class="success">Success: changes saved.</span> <span class="danger">Error: not saved.</span></p>
+    <p class="success note">Success on success-soft.</p>
+    <p class="danger note">Error on danger-soft.</p>
+    <div class="row">
+      <button class="fill">Button</button>
+      <button class="fill focused">Focused</button>
+      <button class="plain focused">Focused</button>
+      <input class="focused" aria-label="Focused input" value="Focused">
+    </div>
+  </div>
+</template>
+<script>
+  const surfaces = [['', 'surface'], ['soft', 'surface-soft'], ['raised', 'surface-raised'], ['tailwind', 'hsl-background, hsl-ring']]
+  for (const theme of ['light', 'dark']) {
+    const root = document.getElementById(theme)
+    const title = document.createElement(theme === 'light' ? 'h1' : 'h2')
+    title.textContent = theme === 'light' ? 'Light' : 'Dark'
+    root.append(title)
+    for (const [name, label] of surfaces) {
+      const copy = document.getElementById('surface').content.cloneNode(true)
+      if (name) copy.querySelector('.surface').classList.add(name)
+      copy.querySelector('h2').textContent = label
+      root.append(copy)
+    }
+  }
+</script>
+</body>
+</html>

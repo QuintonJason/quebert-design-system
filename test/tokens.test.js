@@ -140,3 +140,42 @@ for (const [theme, map] of [["light", lightMap], ["dark", new Map([...lightMap, 
     }
   });
 }
+
+// Resolve a hex or rgb(r g b / a) color to RGB, blending any alpha over a backdrop.
+function resolve(value, backdrop) {
+  if (value.startsWith("#")) return hexToRgb(value);
+  const m = value.match(/^rgb\((\d+) (\d+) (\d+)(?: \/ ([\d.]+))?\)$/);
+  assert.ok(m, `unsupported color: ${value}`);
+  const alpha = Number(m[4] ?? 1);
+  return [1, 2, 3].map((i) => Number(m[i]) * alpha + backdrop[i - 1] * (1 - alpha));
+}
+
+const surfaces = ["--qds-color-surface", "--qds-color-surface-soft", "--qds-color-surface-raised"];
+const hslSurfaces = ["--qds-hsl-background", "--qds-hsl-card", "--qds-hsl-popover"];
+
+for (const [theme, map] of [["light", lightMap], ["dark", new Map([...lightMap, ...darkMap])]]) {
+  test(`${theme}: success text meets WCAG AA 4.5:1 on every surface and on success-soft`, () => {
+    for (const name of surfaces) {
+      const surface = hexToRgb(map.get(name));
+      const success = resolve(map.get("--qds-color-success"), surface);
+      const soft = resolve(map.get("--qds-color-success-soft"), surface);
+      for (const [label, bg] of [[name, surface], [`success-soft over ${name}`, soft]]) {
+        const ratio = contrast(success, bg);
+        assert.ok(ratio >= 4.5, `--qds-color-success on ${label}: ${ratio.toFixed(2)}:1`);
+      }
+    }
+  });
+
+  // WCAG 1.4.11: focus indicators need 3:1 against what is behind them.
+  test(`${theme}: focus rings meet WCAG AA 3:1 on every surface`, () => {
+    for (const name of surfaces) {
+      const surface = hexToRgb(map.get(name));
+      const ratio = contrast(resolve(map.get("--qds-color-focus-ring"), surface), surface);
+      assert.ok(ratio >= 3, `--qds-color-focus-ring on ${name}: ${ratio.toFixed(2)}:1`);
+    }
+    for (const name of hslSurfaces) {
+      const ratio = contrast(hslToRgb(map.get("--qds-hsl-ring")), hslToRgb(map.get(name)));
+      assert.ok(ratio >= 3, `--qds-hsl-ring on ${name}: ${ratio.toFixed(2)}:1`);
+    }
+  });
+}
