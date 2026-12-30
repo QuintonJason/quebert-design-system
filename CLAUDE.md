@@ -17,7 +17,7 @@ The whole package is one file, `tokens.css`: a set of `--qds-*` custom propertie
 
 **Tokens only.** Don't add resets, element styles, layout rules or components. Shared component styles are added only when more than one product needs the same implementation.
 
-**Two color layers, one palette.** `--qds-color-*` holds ready-to-use values for plain CSS. `--qds-hsl-*` holds bare HSL channels (`124 47% 48%`, no `hsl()`) named for shadcn/ui-style Tailwind themes. They are separate hand-written values, and nothing checks that they agree, so a palette change usually means editing both layers in both themes. The names don't map one to one: `color-accent` is blue, while `hsl-accent` is a pale green surface.
+**Two color layers, one palette.** `--qds-color-*` holds ready-to-use values for plain CSS. `--qds-hsl-*` holds bare HSL channels (`125 53% 30%`, no `hsl()`) named for shadcn/ui-style Tailwind themes. They are separate hand-written values, and nothing checks that they agree, so a palette change usually means editing both layers in both themes. The names don't map one to one: `color-accent` is blue, while `hsl-accent` is a pale green surface.
 
 **Themes.** Light values are in `:root`. Dark values are in one block for `:root[data-theme="dark"]`, `:root.dark` and `.dark`; keep all three selectors, since the sites switch themes differently. Every color and HSL token needs a dark value. Space, radius, font and font-size tokens are light-only.
 
@@ -28,15 +28,26 @@ The whole package is one file, `tokens.css`: a set of `--qds-*` custom propertie
 - Renaming or removing a token breaks the sites that use it. They depend on `^0.1.0`, so they accept any `0.1.x` release but not `0.2.0`. Put breaking changes in a new minor version.
 - The tests parse `tokens.css` with regexes and read only the first `:root {` block and the first dark block, each up to its first `}`. Tokens declared anywhere else aren't tested.
 
+## Look at it
+
+Passing tests don't show how a color looks. After changing any color, HSL or shadow token, and before calling the work done or opening a pull request:
+
+1. Open `preview.html` in a browser. It shows light and dark side by side, on every surface.
+2. Compare it with the old values from `main`, at 1200px and 375px, and Tab through the buttons to see the focus ring.
+3. Say what you looked at. If you couldn't open it, say the change wasn't checked visually.
+
+If the token you changed isn't on the page, add it. `preview.html` is not in the `files` list in `package.json`, so it doesn't ship to npm.
+
 ## Contrast tests
 
 Text must meet WCAG AA 4.5:1 on its surface in both themes, but only pairs listed in `hexPairs` and `hslPairs` are checked. Add new text and surface pairs there. A hex pair is silently skipped if either value isn't a hex color.
 
-Known gap: these light-theme pairs are left out of the tests because they are below 4.5:1. Sites should not put text on `color-brand` in light mode; learn.quintonjason.com maps a local `--color-brand-fill` to `color-brand-strong` for that.
+Success text (4.5:1, also on `color-success-soft`) and both focus rings (3:1) have their own tests, which check every surface and blend translucent values over it.
+
+Known gap: this light-theme pair is left out of the tests because it is below 4.5:1. Sites should not put text on `color-brand` in light mode; learn.quintonjason.com maps a local `--color-brand-fill` to `color-brand-strong` for that.
 
 | Pair | Ratio |
 |---|---|
 | `color-inverse-text` on `color-brand` | 2.62:1 |
-| `color-success` as text on `color-surface` | 2.77:1 |
 
 For white text on green, use `color-brand-strong` (5.75:1). Light `hsl-primary` is the same green, so it is darker than `color-brand` on purpose.

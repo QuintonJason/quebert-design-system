@@ -65,7 +65,7 @@ Then use the variables:
 }
 
 .card:focus-visible {
-  outline: 2px solid var(--qds-color-brand-strong);
+  outline: 2px solid var(--qds-color-focus-ring);
 }
 ```
 
@@ -80,7 +80,8 @@ The tests use Node's built-in test runner (Node 20 or later), with no dependenci
 - the light theme defines all 69 tokens, each with the `--qds-` prefix and none declared twice;
 - every color token has a dark value, and dark mode only overrides tokens that exist in light;
 - the space and font-size scales use `rem` and each step is larger than the last;
-- text and surface pairs meet WCAG AA 4.5:1 contrast in both light and dark.
+- text and surface pairs, including success text on `success-soft`, meet WCAG AA 4.5:1 contrast in both light and dark;
+- focus rings meet WCAG AA 3:1 contrast on every surface in both light and dark.
 
 GitHub Actions runs them on every push to `main` and on every pull request.
 
