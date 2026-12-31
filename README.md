@@ -2,7 +2,11 @@
 
 A token-only CSS design system: one shared visual foundation for [quintonjason.com](https://quintonjason.com), [learn.quintonjason.com](https://learn.quintonjason.com) and Transcript Grading.
 
-**npm:** [`quebert-design-system`](https://www.npmjs.com/package/quebert-design-system) (v0.1.4)
+## Resources
+
+- [Figma file](https://www.figma.com/design/hrc0tIEniy7pVD5aLDibLJ/Quebert): every color in light and dark with contrast ratios, plus type, spacing and radius
+- [npm package](https://www.npmjs.com/package/quebert-design-system) (v0.1.4)
+- [Case study](https://quintonjason.com/work/quebert-design-system/)
 
 ## The problem
 
@@ -109,10 +113,6 @@ The contrast checks have caught two failures so far:
 
 - Light `--qds-hsl-accent-foreground` on `--qds-hsl-accent` was 3.48:1. Version 0.1.1 darkens it to 4.64:1.
 - Light `--qds-hsl-primary-foreground` on `--qds-hsl-primary` was 2.68:1. Version 0.1.2 darkens the green to reach 5.74:1.
-
-## What's next
-
-- A token reference page with color swatches and contrast ratios.
 
 ## License
 
