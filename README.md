@@ -69,6 +69,25 @@ Then use the variables:
 }
 ```
 
+## Use it in Figma
+
+`tokens.css` is the source, and the Figma variables are generated from it. The JSON files in [`figma/`](figma) cover color in light and dark, spacing, radius, font size and font family. They aren't in the npm package.
+
+To import them, open the Variables view in Figma:
+
+1. Create a collection named `Color`, then drag in `figma/color/light.json` and `figma/color/dark.json` together. Each file becomes a mode with the same name.
+2. Create a collection named `Scale`, then drag in `figma/scale/default.json`.
+
+Figma lists this import for paid and Education plans, not the free Starter plan. Names follow the CSS: `--qds-color-brand-hover` becomes `color/brand-hover`.
+
+After changing a token, run `npm run figma`. Then, in Figma, right-click each mode, choose **Import mode** and pick its file.
+
+Three things differ from the CSS:
+
+- Sizes are in px, at 16px to 1rem, because Figma doesn't import rem.
+- Font families have only the first name in each stack.
+- The `--qds-hsl-*` channels are left out because they repeat the palette for Tailwind, and `--qds-shadow-subtle` is left out because Figma variables can't hold a shadow.
+
 ## Test
 
 ```sh
@@ -81,7 +100,8 @@ The tests use Node's built-in test runner (Node 20 or later), with no dependenci
 - every color token has a dark value, and dark mode only overrides tokens that exist in light;
 - the space and font-size scales use `rem` and each step is larger than the last;
 - text and surface pairs, including success text on `success-soft`, meet WCAG AA 4.5:1 contrast in both light and dark;
-- focus rings meet WCAG AA 3:1 contrast on every surface in both light and dark.
+- focus rings meet WCAG AA 3:1 contrast on every surface in both light and dark;
+- the Figma files match `tokens.css`.
 
 GitHub Actions runs them on every push to `main` and on every pull request.
 
