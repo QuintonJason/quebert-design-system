@@ -110,6 +110,7 @@ const hexPairs = [
   ["--qds-color-text", "--qds-color-surface-soft"],
   ["--qds-color-muted", "--qds-color-surface-soft"],
   ["--qds-color-inverse-text", "--qds-color-brand-strong"],
+  ["--qds-color-inverse-text", "--qds-color-brand-hover"],
   ["--qds-color-code-text", "--qds-color-code-surface"],
   ["--qds-color-footer-text", "--qds-color-footer-surface"],
 ];
