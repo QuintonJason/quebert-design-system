@@ -6,10 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```sh
 npm test                                        # all tests
+npm run figma                                   # regenerate figma/ from tokens.css
 node --test --test-name-pattern="WCAG"          # one test, matched by name
 ```
 
-There is no build, lint or install step: no dependencies, and `tokens.css` ships to npm as written. Tests need Node 20 or later; CI runs them on Node 22 for every PR and push to `main`. When Claude finishes with code that differs from `main`, a hook (`.claude/hooks/test-on-stop.mjs`) runs the tests and sends Claude back if they fail.
+There is no lint or install step: no dependencies, and `tokens.css` ships to npm as written. Tests need Node 20 or later; CI runs them on Node 22 for every PR and push to `main`. When Claude finishes with code that differs from `main`, a hook (`.claude/hooks/test-on-stop.mjs`) runs the tests and sends Claude back if they fail.
 
 ## Architecture
 
@@ -23,6 +24,7 @@ The whole package is one file, `tokens.css`: a set of `--qds-*` custom propertie
 
 ## Changing tokens
 
+- After any token change, run `npm run figma` and include the updated `figma/` files; a test fails if they are out of date. Never edit those files by hand. A new token group must be added to `GROUPS` or `SKIPPED` in `scripts/export-figma.mjs`.
 - Adding or removing a token also means updating the hard-coded count (69) in `test/tokens.test.js`, and the total and group table in `README.md`. Space and font-size steps also have their own counts in the scale test, and must be declared smallest to largest.
 - `font-size-*` matches Tailwind's default `text-*` sizes, so the Tailwind site and the plain CSS sites agree. It sets sizes only, not line heights.
 - Renaming or removing a token breaks the sites that use it. They depend on `^0.1.0`, so they accept any `0.1.x` release but not `0.2.0`. Put breaking changes in a new minor version.

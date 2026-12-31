@@ -5,7 +5,8 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "figma": "node scripts/export-figma.mjs"
   },
   "files": [
     "tokens.css",
