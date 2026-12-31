@@ -24,6 +24,7 @@
   .note { border-radius: var(--qds-radius-sm); padding: var(--qds-space-2) var(--qds-space-3); }
   .success.note { background: var(--qds-color-success-soft); }
   .danger.note { background: var(--qds-color-danger-soft); }
+  .hover.note { background: var(--qds-color-brand-hover); color: var(--qds-color-inverse-text); }
   .row { display: flex; flex-wrap: wrap; gap: var(--qds-space-4); margin-top: var(--qds-space-4); }
   button, input { font: inherit; border-radius: var(--qds-radius-md); padding: var(--qds-space-2) var(--qds-space-4); border: 1px solid var(--qds-color-border); }
   input { width: 8rem; background: var(--qds-color-surface); color: var(--qds-color-text); }
@@ -47,6 +48,7 @@
     <p><span class="success">Success: changes saved.</span> <span class="danger">Error: not saved.</span></p>
     <p class="success note">Success on success-soft.</p>
     <p class="danger note">Error on danger-soft.</p>
+    <p class="hover note">Inverse text on brand-hover.</p>
     <div class="row">
       <button class="fill">Button</button>
       <button class="fill focused">Focused</button>
