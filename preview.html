@@ -35,6 +35,10 @@
   .bar { background: var(--qds-color-brand-fill); height: var(--qds-space-4); }
   .corner { border: 2px solid var(--qds-color-brand-fill); height: var(--qds-space-10); width: var(--qds-space-16); }
   .label { text-transform: uppercase; font-size: var(--qds-font-size-xs); font-weight: var(--qds-font-weight-bold); }
+  .motion { display: grid; gap: var(--qds-space-2); margin-bottom: var(--qds-space-4); font-size: var(--qds-font-size-xs); }
+  .track { container-type: inline-size; }
+  .mover { background: var(--qds-color-brand-fill); border-radius: var(--qds-radius-sm); height: var(--qds-space-4); width: var(--qds-space-10); transition: transform var(--qds-duration-slow) var(--qds-easing-standard); }
+  .played .mover { transform: translateX(calc(80cqw - var(--qds-space-10))); }
   .plain { background: transparent; color: inherit; }
   .tailwind .fill { background: hsl(var(--qds-hsl-primary)); color: hsl(var(--qds-hsl-primary-foreground)); }
   /* .focused shows the ring without a keyboard; Tab shows the real thing. */
@@ -68,6 +72,8 @@
     <h2>Space</h2><div class="scale" data-scale="space"></div>
     <h2>Radius</h2><div class="scale" data-scale="radius"></div>
     <h2>Type</h2><div data-scale="type"></div>
+    <h2>Motion</h2><div class="motion" data-scale="motion"></div>
+    <button class="fill" data-play>Play motion</button>
   </div>
 </template>
 <script>
@@ -94,6 +100,14 @@
     for (const step of ['regular', 'medium', 'semibold', 'bold']) add('type', el('p', '', `font-weight-${step}`, `font-weight: var(--qds-font-weight-${step})`))
     for (const step of ['wide', 'wider', 'widest']) add('type', el('p', 'label', `letter-spacing-${step}`, `letter-spacing: var(--qds-letter-spacing-${step})`))
     for (const step of ['tight', 'normal', 'relaxed']) add('type', el('p', '', `line-height-${step}: ${sample}`, `line-height: var(--qds-line-height-${step})`))
+    const mover = (name, style) => {
+      const item = el('div', 'track', name, '')
+      item.append(el('div', 'mover', '', style))
+      add('motion', item)
+    }
+    for (const step of ['instant', 'fast', 'base', 'slow']) mover(`duration-${step}`, `transition-duration: var(--qds-duration-${step})`)
+    for (const curve of ['standard', 'enter', 'exit', 'emphasized']) mover(`easing-${curve}`, `transition-timing-function: var(--qds-easing-${curve})`)
+    root.querySelector('[data-play]').addEventListener('click', (event) => event.target.previousElementSibling.classList.toggle('played'))
   }
   const surfaces = [['', 'surface'], ['soft', 'surface-soft'], ['raised', 'surface-raised'], ['tailwind', 'hsl-background, hsl-ring']]
   for (const theme of ['light', 'dark']) {

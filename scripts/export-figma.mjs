@@ -13,8 +13,9 @@ const ROOT_FONT_SIZE = 16;
 // Left out on purpose: hsl-* repeats the color palette as Tailwind channels, and
 // Figma variables can't hold a shadow. Figma reads a number variable as px, so a
 // line height of 1.2 or a letter spacing in em would come out wrong: set those
-// as percentages in Figma text styles.
-const SKIPPED = ["hsl", "shadow", "line-height", "letter-spacing"];
+// as percentages in Figma text styles. Figma's list of supported types has no
+// easing curve.
+const SKIPPED = ["hsl", "shadow", "line-height", "letter-spacing", "easing"];
 
 function declarations(css, selectorStart) {
   const start = css.indexOf(selectorStart);
@@ -57,6 +58,13 @@ function fontWeight(value) {
   return { $type: "number", $value: Number(value) };
 }
 
+// Figma accepts only seconds.
+function duration(value) {
+  const m = value.match(/^(\d+)ms$/);
+  if (!m) throw new Error(`unsupported duration: ${value}`);
+  return { $type: "duration", $value: { value: Number(m[1]) / 1000, unit: "s" } };
+}
+
 // "font-size" and "font-weight" come before "font" so the longer prefix wins.
 const GROUPS = {
   color,
@@ -65,6 +73,7 @@ const GROUPS = {
   "font-size": dimension,
   "font-weight": fontWeight,
   font: fontFamily,
+  duration,
 };
 
 function split(name) {

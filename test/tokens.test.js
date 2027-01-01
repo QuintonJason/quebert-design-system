@@ -24,8 +24,8 @@ const dark = declarations(block(':root[data-theme="dark"]'));
 const lightMap = new Map(light);
 const darkMap = new Map(dark);
 
-test("light theme defines 88 tokens", () => {
-  assert.equal(light.length, 88);
+test("light theme defines 96 tokens", () => {
+  assert.equal(light.length, 96);
 });
 
 test("every token uses the --qds- prefix", () => {
@@ -78,6 +78,38 @@ test("line heights are unitless, letter spacing is in em, and both ascend", () =
       previous = parseFloat(value);
     }
   }
+});
+
+test("durations are whole milliseconds and ascend", () => {
+  const steps = light.filter(([n]) => n.startsWith("--qds-duration-"));
+  assert.equal(steps.length, 4);
+  let previous = 0;
+  for (const [name, value] of steps) {
+    assert.match(value, /^\d+ms$/, name);
+    assert.ok(parseInt(value) > previous, `${name} is not larger than the step before it`);
+    previous = parseInt(value);
+  }
+});
+
+test("easings are cubic-bezier curves with x values from 0 to 1", () => {
+  const curves = light.filter(([n]) => n.startsWith("--qds-easing-"));
+  assert.equal(curves.length, 4);
+  for (const [name, value] of curves) {
+    const points = value.match(/^cubic-bezier\(([^)]+)\)$/)?.[1].split(",").map(Number);
+    assert.equal(points?.length, 4, name);
+    assert.ok(points.every(Number.isFinite), name);
+    // CSS drops the whole declaration if an x value is outside this range.
+    for (const x of [points[0], points[2]]) assert.ok(x >= 0 && x <= 1, name);
+  }
+});
+
+test("reduced motion cuts every duration to 1ms and changes nothing else", () => {
+  const start = css.indexOf("@media (prefers-reduced-motion: reduce)");
+  // After the base values, or they would win.
+  assert.ok(start > css.indexOf("--qds-duration-"));
+  const reduced = declarations(css.slice(css.indexOf(":root {", start), css.indexOf("}", start)));
+  const durations = light.map(([n]) => n).filter((n) => n.startsWith("--qds-duration-"));
+  assert.deepEqual(reduced, durations.map((name) => [name, "1ms"]));
 });
 
 test("space-N is N quarter-rems, and space-N-5 is N and a half", () => {
