@@ -95,6 +95,16 @@
   --qds-radius-lg: 0.625rem;
   --qds-radius-pill: 9999px;
   --qds-shadow-subtle: 0 18px 44px rgb(23 32 27 / 0.08);
+
+  --qds-duration-instant: 80ms;
+  --qds-duration-fast: 150ms;
+  --qds-duration-base: 250ms;
+  --qds-duration-slow: 400ms;
+
+  --qds-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --qds-easing-enter: cubic-bezier(0, 0, 0.2, 1);
+  --qds-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --qds-easing-emphasized: cubic-bezier(0.3, 1.3, 0.6, 1);
 }
 
 :root[data-theme="dark"],
@@ -148,4 +158,14 @@
   --qds-hsl-ring: 128 53% 53%;
 
   --qds-shadow-subtle: 0 18px 44px rgb(0 0 0 / 0.34);
+}
+
+/* 1ms, not 0, so transitionend and animationend still fire. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --qds-duration-instant: 1ms;
+    --qds-duration-fast: 1ms;
+    --qds-duration-base: 1ms;
+    --qds-duration-slow: 1ms;
+  }
 }

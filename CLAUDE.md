@@ -22,21 +22,24 @@ The whole package is one file, `tokens.css`: a set of `--qds-*` custom propertie
 
 **Themes.** Light values are in `:root`. Dark values are in one block for `:root[data-theme="dark"]`, `:root.dark` and `.dark`; keep all three selectors, since the sites switch themes differently. Every color and HSL token needs a dark value. Every other token except the shadow is light-only.
 
+**Reduced motion.** A `prefers-reduced-motion: reduce` block at the end of `tokens.css` sets every duration to `1ms`. A new duration needs a value there too. It comes after `:root` so it wins, and it isn't counted as a theme.
+
 ## Changing tokens
 
 - After any token change, run `npm run figma` and include the updated `figma/` files; a test fails if they are out of date. Never edit those files by hand. A new token group must be added to `GROUPS` or `SKIPPED` in `scripts/export-figma.mjs`.
-- Adding or removing a token also means updating the hard-coded count (88) in `test/tokens.test.js`, and the total and group table in `README.md`. Space, font-size, line-height and letter-spacing steps also have their own counts in the tests, and must be declared smallest to largest.
+- Adding or removing a token also means updating the hard-coded count (96) in `test/tokens.test.js`, and the total and group table in `README.md`. Space, font-size, line-height, letter-spacing, duration and easing tokens also have their own counts in the tests, and all but easing must be declared smallest to largest.
 - `font-size-*` matches Tailwind's default `text-*` sizes, so the Tailwind site and the plain CSS sites agree. It sets sizes only. `line-height-*` is separate and uses the sites' own values, not Tailwind's `leading-*`.
 - Renaming or removing a token breaks the sites that use it. They depend on `^0.1.0`, so they accept any `0.1.x` release but not `0.2.0`. Put breaking changes in a new minor version.
-- The tests parse `tokens.css` with regexes and read only the first `:root {` block and the first dark block, each up to its first `}`. Tokens declared anywhere else aren't tested.
+- The tests parse `tokens.css` with regexes and read only the first `:root {` block and the first dark block, each up to its first `}`. The reduced-motion block has its own test. Tokens declared anywhere else aren't tested.
 
 ## Look at it
 
-Passing tests don't show how a color looks. After changing any color, HSL or shadow token, and before calling the work done or opening a pull request:
+Passing tests don't show how a color looks. After changing any color, HSL, shadow or motion token, and before calling the work done or opening a pull request:
 
 1. Open `preview.html` in a browser. It shows light and dark side by side, on every surface.
-2. Compare it with the old values from `main`, at 1200px and 375px, and Tab through the buttons to see the focus ring.
-3. Say what you looked at. If you couldn't open it, say the change wasn't checked visually.
+2. For motion, press **Play motion**, then again with reduced motion on (DevTools, Rendering tab): the bars should jump, not slide.
+3. Compare it with the old values from `main`, at 1200px and 375px, and Tab through the buttons to see the focus ring.
+4. Say what you looked at. If you couldn't open it, say the change wasn't checked visually.
 
 If the token you changed isn't on the page, add it. `preview.html` is not in the `files` list in `package.json`, so it doesn't ship to npm.
 

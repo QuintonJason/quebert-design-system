@@ -16,14 +16,14 @@ test("committed Figma files match tokens.css (if not, run: npm run figma)", () =
   }
 });
 
-test("Figma files cover every token except HSL channels, the shadow, line heights and letter spacing", () => {
+test("Figma files cover every token except HSL channels, the shadow, line heights, letter spacing and easings", () => {
   const exported = [light, scale].flatMap((file) =>
     Object.entries(file).flatMap(([group, tokens]) => Object.keys(tokens).map((key) => `--qds-${group}-${key}`)),
   );
   const root = css.slice(css.indexOf(":root {"), css.indexOf("}"));
   const expected = [...root.matchAll(/(--qds-[\w-]+)\s*:/g)]
     .map((m) => m[1])
-    .filter((name) => !/^--qds-(hsl|shadow|line-height|letter-spacing)-/.test(name));
+    .filter((name) => !/^--qds-(hsl|shadow|line-height|letter-spacing|easing)-/.test(name));
   assert.deepEqual(exported.sort(), expected.sort());
 });
 
@@ -45,6 +45,8 @@ const fixture = `:root {
   --qds-space-4: 1rem;
   --qds-radius-pill: 9999px;
   --qds-shadow-subtle: 0 1px 2px #000000;
+  --qds-duration-fast: 150ms;
+  --qds-easing-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 :root[data-theme="dark"] {
   --qds-color-surface: #08140d;
@@ -64,6 +66,7 @@ test("Figma values are converted correctly", () => {
       "font-weight": { bold: { $type: "number", $value: 700 } },
       space: { 4: px(16) },
       radius: { pill: px(9999) },
+      duration: { fast: { $type: "duration", $value: { value: 0.15, unit: "s" } } },
     },
   });
 });
@@ -74,4 +77,5 @@ test("the Figma export rejects tokens it can't convert", () => {
   assert.throws(withChange("#ffffff", "oklch(70% 0.2 145)"), /unsupported color/);
   assert.throws(withChange("1rem", "1em"), /unsupported dimension/);
   assert.throws(withChange("700", "bold"), /unsupported font weight/);
+  assert.throws(withChange("150ms", "0.15s"), /unsupported duration/);
 });
