@@ -5,7 +5,7 @@ A token-only CSS design system: one shared visual foundation for [quintonjason.c
 ## Resources
 
 - [Figma file](https://www.figma.com/design/hrc0tIEniy7pVD5aLDibLJ/Quebert): every color in light and dark with contrast ratios, plus type, spacing and radius
-- [npm package](https://www.npmjs.com/package/quebert-design-system) (v0.1.5)
+- [npm package](https://www.npmjs.com/package/quebert-design-system) (v0.1.6)
 - [Case study](https://quintonjason.com/work/quebert-design-system/)
 
 ## The problem
