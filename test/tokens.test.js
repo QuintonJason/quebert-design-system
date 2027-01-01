@@ -24,8 +24,8 @@ const dark = declarations(block(':root[data-theme="dark"]'));
 const lightMap = new Map(light);
 const darkMap = new Map(dark);
 
-test("light theme defines 69 tokens", () => {
-  assert.equal(light.length, 69);
+test("light theme defines 88 tokens", () => {
+  assert.equal(light.length, 88);
 });
 
 test("every token uses the --qds- prefix", () => {
@@ -55,7 +55,7 @@ test("dark selectors cover data-theme and the .dark class", () => {
 });
 
 test("space and font-size scales are in rem and ascend", () => {
-  for (const [prefix, count] of [["--qds-space-", 9], ["--qds-font-size-", 9]]) {
+  for (const [prefix, count] of [["--qds-space-", 15], ["--qds-font-size-", 9]]) {
     const steps = light.filter(([n]) => n.startsWith(prefix));
     assert.equal(steps.length, count, `${prefix}* count`);
     let previous = 0;
@@ -67,10 +67,23 @@ test("space and font-size scales are in rem and ascend", () => {
   }
 });
 
-test("space-N is N quarter-rems", () => {
+test("line heights are unitless, letter spacing is in em, and both ascend", () => {
+  for (const [prefix, format] of [["--qds-line-height-", /^\d*\.?\d+$/], ["--qds-letter-spacing-", /^\d*\.?\d+em$/]]) {
+    const steps = light.filter(([n]) => n.startsWith(prefix));
+    assert.equal(steps.length, 3, `${prefix}* count`);
+    let previous = 0;
+    for (const [name, value] of steps) {
+      assert.match(value, format, name);
+      assert.ok(parseFloat(value) > previous, `${name} is not larger than the step before it`);
+      previous = parseFloat(value);
+    }
+  }
+});
+
+test("space-N is N quarter-rems, and space-N-5 is N and a half", () => {
   for (const [name, value] of light) {
-    const step = name.match(/^--qds-space-(\d+)$/);
-    if (step) assert.equal(parseFloat(value), Number(step[1]) / 4, name);
+    const step = name.match(/^--qds-space-(\d+(?:-5)?)$/);
+    if (step) assert.equal(parseFloat(value), Number(step[1].replace("-", ".")) / 4, name);
   }
 });
 
@@ -111,6 +124,8 @@ const hexPairs = [
   ["--qds-color-muted", "--qds-color-surface-soft"],
   ["--qds-color-inverse-text", "--qds-color-brand-strong"],
   ["--qds-color-inverse-text", "--qds-color-brand-hover"],
+  ["--qds-color-inverse-text", "--qds-color-brand-fill"],
+  ["--qds-color-inverse-text", "--qds-color-brand-fill-hover"],
   ["--qds-color-code-text", "--qds-color-code-surface"],
   ["--qds-color-footer-text", "--qds-color-footer-surface"],
 ];

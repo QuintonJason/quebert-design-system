@@ -39,6 +39,32 @@
         "hex": "#2fad40"
       }
     },
+    "brand-fill": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.270588,
+          0.788235,
+          0.341176
+        ],
+        "alpha": 1,
+        "hex": "#45c957"
+      }
+    },
+    "brand-fill-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.494118,
+          0.878431,
+          0.541176
+        ],
+        "alpha": 1,
+        "hex": "#7ee08a"
+      }
+    },
     "brand-tint": {
       "$type": "color",
       "$value": {

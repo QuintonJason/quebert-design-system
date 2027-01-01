@@ -2,6 +2,8 @@
   --qds-color-brand: #41b649;
   --qds-color-brand-hover: #2c8333;
   --qds-color-brand-strong: #24752b;
+  --qds-color-brand-fill: #24752b;
+  --qds-color-brand-fill-hover: #1c5b22;
   --qds-color-brand-tint: #e7f6ea;
   --qds-color-ink: #17201b;
   --qds-color-text: #334139;
@@ -58,17 +60,37 @@
   --qds-font-size-4xl: 2.25rem;
   --qds-font-size-5xl: 3rem;
 
+  --qds-font-weight-regular: 400;
+  --qds-font-weight-medium: 500;
+  --qds-font-weight-semibold: 600;
+  --qds-font-weight-bold: 700;
+
+  --qds-line-height-tight: 1.2;
+  --qds-line-height-normal: 1.55;
+  --qds-line-height-relaxed: 1.65;
+
+  --qds-letter-spacing-wide: 0.04em;
+  --qds-letter-spacing-wider: 0.06em;
+  --qds-letter-spacing-widest: 0.08em;
+
   --qds-space-1: 0.25rem;
+  --qds-space-1-5: 0.375rem;
   --qds-space-2: 0.5rem;
+  --qds-space-2-5: 0.625rem;
   --qds-space-3: 0.75rem;
+  --qds-space-3-5: 0.875rem;
   --qds-space-4: 1rem;
   --qds-space-5: 1.25rem;
   --qds-space-6: 1.5rem;
+  --qds-space-7: 1.75rem;
   --qds-space-8: 2rem;
+  --qds-space-10: 2.5rem;
   --qds-space-12: 3rem;
   --qds-space-16: 4rem;
+  --qds-space-20: 5rem;
 
   --qds-radius-sm: 0.25rem;
+  --qds-radius-sm-md: 0.375rem;
   --qds-radius-md: 0.5rem;
   --qds-radius-lg: 0.625rem;
   --qds-radius-pill: 9999px;
@@ -81,6 +103,8 @@
   --qds-color-brand: #45c957;
   --qds-color-brand-hover: #7ee08a;
   --qds-color-brand-strong: #2fad40;
+  --qds-color-brand-fill: #45c957;
+  --qds-color-brand-fill-hover: #7ee08a;
   --qds-color-brand-tint: rgb(69 201 87 / 0.14);
   --qds-color-ink: #f4fbf5;
   --qds-color-text: #d9e5dc;

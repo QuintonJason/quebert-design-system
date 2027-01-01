@@ -16,14 +16,14 @@ test("committed Figma files match tokens.css (if not, run: npm run figma)", () =
   }
 });
 
-test("Figma files cover every token except HSL channels and the shadow", () => {
+test("Figma files cover every token except HSL channels, the shadow, line heights and letter spacing", () => {
   const exported = [light, scale].flatMap((file) =>
     Object.entries(file).flatMap(([group, tokens]) => Object.keys(tokens).map((key) => `--qds-${group}-${key}`)),
   );
   const root = css.slice(css.indexOf(":root {"), css.indexOf("}"));
   const expected = [...root.matchAll(/(--qds-[\w-]+)\s*:/g)]
     .map((m) => m[1])
-    .filter((name) => !/^--qds-(hsl|shadow)-/.test(name));
+    .filter((name) => !/^--qds-(hsl|shadow|line-height|letter-spacing)-/.test(name));
   assert.deepEqual(exported.sort(), expected.sort());
 });
 
@@ -39,6 +39,9 @@ const fixture = `:root {
   --qds-hsl-card: 0 0% 100%;
   --qds-font-mono: "JetBrains Mono", Consolas, monospace;
   --qds-font-size-sm: 0.875rem;
+  --qds-font-weight-bold: 700;
+  --qds-line-height-tight: 1.2;
+  --qds-letter-spacing-wide: 0.04em;
   --qds-space-4: 1rem;
   --qds-radius-pill: 9999px;
   --qds-shadow-subtle: 0 1px 2px #000000;
@@ -58,6 +61,7 @@ test("Figma values are converted correctly", () => {
     "figma/scale/default.json": {
       font: { mono: { $type: "fontFamily", $value: "JetBrains Mono" } },
       "font-size": { sm: px(14) },
+      "font-weight": { bold: { $type: "number", $value: 700 } },
       space: { 4: px(16) },
       radius: { pill: px(9999) },
     },
@@ -69,4 +73,5 @@ test("the Figma export rejects tokens it can't convert", () => {
   assert.throws(withChange("--qds-space-4", "--qds-motion-4"), /new group/);
   assert.throws(withChange("#ffffff", "oklch(70% 0.2 145)"), /unsupported color/);
   assert.throws(withChange("1rem", "1em"), /unsupported dimension/);
+  assert.throws(withChange("700", "bold"), /unsupported font weight/);
 });
