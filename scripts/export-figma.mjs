@@ -11,8 +11,10 @@ import { pathToFileURL } from "node:url";
 const ROOT_FONT_SIZE = 16;
 
 // Left out on purpose: hsl-* repeats the color palette as Tailwind channels, and
-// Figma variables can't hold a shadow.
-const SKIPPED = ["hsl", "shadow"];
+// Figma variables can't hold a shadow. Figma reads a number variable as px, so a
+// line height of 1.2 or a letter spacing in em would come out wrong: set those
+// as percentages in Figma text styles.
+const SKIPPED = ["hsl", "shadow", "line-height", "letter-spacing"];
 
 function declarations(css, selectorStart) {
   const start = css.indexOf(selectorStart);
@@ -49,8 +51,21 @@ function fontFamily(value) {
   return { $type: "fontFamily", $value: value.split(",")[0].trim().replace(/^"|"$/g, "") };
 }
 
-// "font-size" comes before "font" so the longer prefix wins.
-const GROUPS = { color, space: dimension, radius: dimension, "font-size": dimension, font: fontFamily };
+// Figma doesn't import the DTCG fontWeight type, but a number works as a weight.
+function fontWeight(value) {
+  if (!/^[1-9]00$/.test(value)) throw new Error(`unsupported font weight: ${value}`);
+  return { $type: "number", $value: Number(value) };
+}
+
+// "font-size" and "font-weight" come before "font" so the longer prefix wins.
+const GROUPS = {
+  color,
+  space: dimension,
+  radius: dimension,
+  "font-size": dimension,
+  "font-weight": fontWeight,
+  font: fontFamily,
+};
 
 function split(name) {
   const group = [...Object.keys(GROUPS), ...SKIPPED].find((g) => name.startsWith(`${g}-`));

@@ -18,16 +18,19 @@ Shared tokens keep the sites recognizably one family and make a change once. Sha
 
 ## How it works
 
-One file, [`tokens.css`](tokens.css), defines 69 `--qds-*` custom properties:
+One file, [`tokens.css`](tokens.css), defines 88 `--qds-*` custom properties:
 
 | Group | Tokens | What they cover |
 |---|---|---|
-| Color | 24 | Semantic roles: `text`, `muted`, `surface`, `surface-raised`, `brand`, `accent`, `border`, `focus-ring`, `success`, `danger`, code, header and footer colors |
+| Color | 26 | Semantic roles: `text`, `muted`, `surface`, `surface-raised`, `brand`, `brand-fill` (green behind text), `accent`, `border`, `focus-ring`, `success`, `danger`, code, header and footer colors |
 | HSL channels | 19 | Bare HSL channels named to match shadcn/ui-style Tailwind themes (`background`, `foreground`, `primary`, `card`, `ring`…), so Tailwind apps can use them with opacity |
-| Space | 9 | `space-1` to `space-16` |
-| Radius | 4 | `sm`, `md`, `lg`, `pill` |
+| Space | 15 | `space-1` (4px) to `space-20` (80px). The number is the size in quarter-rems, so `space-2-5` is 2.5 steps, or 10px |
+| Radius | 5 | `sm` (4px), `sm-md` (6px), `md` (8px), `lg` (10px), `pill` |
 | Font | 3 | `sans`, `display`, `mono` families |
 | Font size | 9 | `font-size-xs` (12px) to `font-size-5xl` (48px), the same sizes as Tailwind's `text-xs` to `text-5xl` |
+| Font weight | 4 | `regular` (400), `medium` (500), `semibold` (600), `bold` (700) |
+| Line height | 3 | `tight` (1.2) for headings, `normal` (1.55), `relaxed` (1.65) for long text |
+| Letter spacing | 3 | `wide` (0.04em), `wider` (0.06em), `widest` (0.08em), for uppercase labels |
 | Shadow | 1 | `shadow-subtle` |
 
 **Decisions**
@@ -75,7 +78,7 @@ Then use the variables:
 
 ## Use it in Figma
 
-`tokens.css` is the source, and the Figma variables are generated from it. The JSON files in [`figma/`](figma) cover color in light and dark, spacing, radius, font size and font family. They aren't in the npm package.
+`tokens.css` is the source, and the Figma variables are generated from it. The JSON files in [`figma/`](figma) cover color in light and dark, spacing, radius, font size, font weight and font family. They aren't in the npm package.
 
 To import them, open the Variables view in Figma:
 
@@ -84,13 +87,14 @@ To import them, open the Variables view in Figma:
 
 Figma lists this import for paid and Education plans, not the free Starter plan. Names follow the CSS: `--qds-color-brand-hover` becomes `color/brand-hover`.
 
-After changing a token, run `npm run figma`. Then, in Figma, right-click each mode, choose **Import mode** and pick its file.
+After changing a token, run `npm run figma`. Then, in Figma, right-click each mode, choose **Import mode** and pick its file. Figma says this updates variables whose names match, so check that new tokens appear, and add any missing ones by hand.
 
-Three things differ from the CSS:
+Four things differ from the CSS:
 
 - Sizes are in px, at 16px to 1rem, because Figma doesn't import rem.
 - Font families have only the first name in each stack.
 - The `--qds-hsl-*` channels are left out because they repeat the palette for Tailwind, and `--qds-shadow-subtle` is left out because Figma variables can't hold a shadow.
+- `--qds-line-height-*` and `--qds-letter-spacing-*` are left out because Figma reads number variables as px. Set them as percentages in text styles: `1.2` is 120% and `0.04em` is 4%.
 
 ## Test
 
@@ -100,9 +104,10 @@ npm test
 
 The tests use Node's built-in test runner (Node 20 or later), with no dependencies. They check that:
 
-- the light theme defines all 69 tokens, each with the `--qds-` prefix and none declared twice;
+- the light theme defines all 88 tokens, each with the `--qds-` prefix and none declared twice;
 - every color token has a dark value, and dark mode only overrides tokens that exist in light;
 - the space and font-size scales use `rem` and each step is larger than the last;
+- line heights are unitless, letter spacing uses `em`, and each step is larger than the last;
 - text and surface pairs, including success text on `success-soft`, meet WCAG AA 4.5:1 contrast in both light and dark;
 - focus rings meet WCAG AA 3:1 contrast on every surface in both light and dark;
 - the Figma files match `tokens.css`.

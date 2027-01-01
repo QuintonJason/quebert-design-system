@@ -28,8 +28,13 @@
   .row { display: flex; flex-wrap: wrap; gap: var(--qds-space-4); margin-top: var(--qds-space-4); }
   button, input { font: inherit; border-radius: var(--qds-radius-md); padding: var(--qds-space-2) var(--qds-space-4); border: 1px solid var(--qds-color-border); }
   input { width: 8rem; background: var(--qds-color-surface); color: var(--qds-color-text); }
-  .fill { background: var(--qds-color-brand-strong); color: var(--qds-color-inverse-text); border-color: transparent; }
-  .fill:hover { background: var(--qds-color-brand-hover); }
+  .fill { background: var(--qds-color-brand-fill); color: var(--qds-color-inverse-text); border-color: transparent; }
+  .fill:hover, .fill-hover.note { background: var(--qds-color-brand-fill-hover); }
+  .fill-hover.note { color: var(--qds-color-inverse-text); }
+  .scale { display: flex; flex-wrap: wrap; align-items: end; gap: var(--qds-space-3); margin-bottom: var(--qds-space-4); font-size: var(--qds-font-size-xs); }
+  .bar { background: var(--qds-color-brand-fill); height: var(--qds-space-4); }
+  .corner { border: 2px solid var(--qds-color-brand-fill); height: var(--qds-space-10); width: var(--qds-space-16); }
+  .label { text-transform: uppercase; font-size: var(--qds-font-size-xs); font-weight: var(--qds-font-weight-bold); }
   .plain { background: transparent; color: inherit; }
   .tailwind .fill { background: hsl(var(--qds-hsl-primary)); color: hsl(var(--qds-hsl-primary-foreground)); }
   /* .focused shows the ring without a keyboard; Tab shows the real thing. */
@@ -49,6 +54,7 @@
     <p class="success note">Success on success-soft.</p>
     <p class="danger note">Error on danger-soft.</p>
     <p class="hover note">Inverse text on brand-hover.</p>
+    <p class="fill-hover note">Inverse text on brand-fill-hover.</p>
     <div class="row">
       <button class="fill">Button</button>
       <button class="fill focused">Focused</button>
@@ -57,7 +63,38 @@
     </div>
   </div>
 </template>
+<template id="scales">
+  <div class="surface">
+    <h2>Space</h2><div class="scale" data-scale="space"></div>
+    <h2>Radius</h2><div class="scale" data-scale="radius"></div>
+    <h2>Type</h2><div data-scale="type"></div>
+  </div>
+</template>
 <script>
+  const el = (tag, className, text, style) => {
+    const node = document.createElement(tag)
+    node.className = className
+    node.textContent = text
+    node.style.cssText = style
+    return node
+  }
+  const sample = 'Two lines of text show the line height, so this one runs on until it wraps in the column. '.repeat(2)
+  const fillScales = (root) => {
+    const add = (scale, ...nodes) => root.querySelector(`[data-scale="${scale}"]`).append(...nodes)
+    for (const step of ['1', '1-5', '2', '2-5', '3', '3-5', '4', '5', '6', '7', '8', '10', '12', '16', '20']) {
+      const item = el('div', '', step, '')
+      item.append(el('div', 'bar', '', `width: var(--qds-space-${step})`))
+      add('space', item)
+    }
+    for (const step of ['sm', 'sm-md', 'md', 'lg', 'pill']) {
+      const item = el('div', '', step, '')
+      item.append(el('div', 'corner', '', `border-radius: var(--qds-radius-${step})`))
+      add('radius', item)
+    }
+    for (const step of ['regular', 'medium', 'semibold', 'bold']) add('type', el('p', '', `font-weight-${step}`, `font-weight: var(--qds-font-weight-${step})`))
+    for (const step of ['wide', 'wider', 'widest']) add('type', el('p', 'label', `letter-spacing-${step}`, `letter-spacing: var(--qds-letter-spacing-${step})`))
+    for (const step of ['tight', 'normal', 'relaxed']) add('type', el('p', '', `line-height-${step}: ${sample}`, `line-height: var(--qds-line-height-${step})`))
+  }
   const surfaces = [['', 'surface'], ['soft', 'surface-soft'], ['raised', 'surface-raised'], ['tailwind', 'hsl-background, hsl-ring']]
   for (const theme of ['light', 'dark']) {
     const root = document.getElementById(theme)
@@ -70,6 +107,9 @@
       copy.querySelector('h2').textContent = label
       root.append(copy)
     }
+    const scales = document.getElementById('scales').content.cloneNode(true)
+    fillScales(scales)
+    root.append(scales)
   }
 </script>
 </body>
