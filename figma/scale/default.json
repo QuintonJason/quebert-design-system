@@ -242,32 +242,20 @@
   },
   "duration": {
     "instant": {
-      "$type": "duration",
-      "$value": {
-        "value": 0.08,
-        "unit": "s"
-      }
+      "$type": "number",
+      "$value": 0.08
     },
     "fast": {
-      "$type": "duration",
-      "$value": {
-        "value": 0.15,
-        "unit": "s"
-      }
+      "$type": "number",
+      "$value": 0.15
     },
     "base": {
-      "$type": "duration",
-      "$value": {
-        "value": 0.25,
-        "unit": "s"
-      }
+      "$type": "number",
+      "$value": 0.25
     },
     "slow": {
-      "$type": "duration",
-      "$value": {
-        "value": 0.4,
-        "unit": "s"
-      }
+      "$type": "number",
+      "$value": 0.4
     }
   }
 }
