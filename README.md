@@ -118,7 +118,7 @@ Five things differ from the CSS:
 - Font families have only the first name in each stack.
 - The `--qds-hsl-*` channels are left out because they repeat the palette for Tailwind, and `--qds-shadow-subtle` is left out because Figma variables can't hold a shadow.
 - `--qds-line-height-*` and `--qds-letter-spacing-*` are left out because Figma reads number variables as px. Set them as percentages in text styles: `1.2` is 120% and `0.04em` is 4%.
-- Durations are in seconds, the only unit Figma imports, and have no reduced-motion values. `--qds-easing-*` is left out because Figma's [supported types](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables) don't include easing curves.
+- Durations are plain numbers, in seconds, and have no reduced-motion values. Figma's docs list a duration type, but importing it gave an error. `--qds-easing-*` is left out because Figma's [supported types](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables) don't include easing curves.
 
 ## Test
 

@@ -66,7 +66,7 @@ test("Figma values are converted correctly", () => {
       "font-weight": { bold: { $type: "number", $value: 700 } },
       space: { 4: px(16) },
       radius: { pill: px(9999) },
-      duration: { fast: { $type: "duration", $value: { value: 0.15, unit: "s" } } },
+      duration: { fast: { $type: "number", $value: 0.15 } },
     },
   });
 });
